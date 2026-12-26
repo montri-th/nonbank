@@ -1,5 +1,5 @@
 {
-  "schemaVersion": null,
+  "schemaVersion": "1.3.0",
   "documentType": "product-brief",
   "productId": "citymeter-nonbank",
   "productVersion": "0.1.0",
@@ -13,18 +13,18 @@
   "repository": "https://github.com/montri-th/nonbank",
   "liveUrl": "https://montri-th.github.io/nonbank/",
   "citymeterPagesUrl": "https://citymeter.pages.dev/nonbank/",
-  "releaseTag": null,
+  "releaseTag": "20261226-r1",
   "delivery": {
-    "cacheTag": null
+    "cacheTag": "?v=20261226-r1"
   },
   "shell": {
     "name": "citymeter-shell",
-    "version": null
+    "version": "0.10.1"
   },
   "builtFrom": {
-    "repository": null,
-    "productVersion": null,
-    "commit": null,
+    "repository": "https://github.com/montri-th/bank",
+    "productVersion": "0.4.0",
+    "commit": "506a746a094888502c034165e09a387d7c756589",
     "recipe": "CityMETER brand-shops demo format"
   },
   "registry": {
@@ -51,9 +51,9 @@
     "rule": "Select one eligible source per brand before counting. Show all retained records and distinguish other locations from branches and offices.",
     "records": 24838,
     "passTheCountRule": 24354,
-    "withoutAProvince": null,
-    "outOfTotals": null,
-    "positionNotVerified": null
+    "withoutAProvince": 0,
+    "outOfTotals": 0,
+    "positionNotVerified": 16192
   },
   "areaMeasure": "Count distinct brands in neighbourhoods and provinces, listings in districts and subdistricts, and matching listings when a single brand remains.",
   "areaLevels": {
@@ -61,51 +61,53 @@
     "outlines": {
       "path": "../administrativearea/data/subdistricts/<CODE>.json",
       "from": "CityMETER · Administrative Area",
-      "districts": null,
-      "subdistricts": null,
+      "districts": 928,
+      "subdistricts": 7436,
       "read": "one province at a time, when it is opened"
     },
     "listings": {
-      "withProvince": null,
+      "withProvince": 24838,
       "withDistrict": 24764,
       "withSubdistrict": 24736,
       "withoutAUsablePoint": 102,
-      "pointInAnotherDistrict": null,
-      "pointOutsideTheOutlines": null
+      "pointInAnotherDistrict": 0,
+      "pointOutsideTheOutlines": 0
     }
   },
   "pinBuildings": {
     "rule": "Only use a listing’s own usable coordinates for building context. An address estimate may be a subdistrict centre and cannot identify a building.",
     "module": "js/shell/venue-campus.js installPlaceBuildings",
-    "measured": {
-      "on": null,
-      "with": null,
-      "listingsOnTheirOwnPoint": null,
-      "noFootprintsThereToMeasure": null,
-      "inside": null,
-      "nearestUpTo5m": null,
-      "nearest5to10m": null,
-      "nearest10to25m": null,
-      "noneWithin25m": null
-    }
+    "measured": null
   },
   "firstAha": {
-    "opensOn": null,
+    "opensOn": "provinces",
     "provinces": {
-      "names": null,
-      "listings": null,
+      "names": [
+        "BKK",
+        "NMA",
+        "CBI"
+      ],
+      "listings": 3876,
       "totalListings": 24838
     },
     "rule": "Compare concentrations using the active unit and the filtered denominator before focusing on an area. No opening ranking is supplied.",
     "fixtures": {
-      "areas": null,
-      "names": null,
-      "brands": null,
+      "areas": [
+        "CMN-TH-7B4EFE326A",
+        "CMN-TH-D39A6592FC",
+        "CMN-TH-90577B97B3"
+      ],
+      "names": [
+        "ตลาดเมืองศรีสะเกษ–สถานีรถไฟ",
+        "พระองค์ดำ–พระองค์ขาว",
+        "ตลาดอินโดจีน–สำราญชายโขง"
+      ],
+      "brands": 35,
       "totalBrands": 1276,
-      "listings": null,
+      "listings": 71,
       "totalListings": 24838
     },
-    "camera": null
+    "camera": "city preset (pitch 56, bearing 28) framing the three, the bottom edge above the legend (pitchedPadding)"
   },
   "venueCampus": {
     "rule": "Show the linked venue site for context. The selected layer has 89 footprints covering 46 venues.",
@@ -114,8 +116,11 @@
     "sites": {
       "path": "../shoppingcenter/data/venue-sites.json",
       "from": "CityMETER · Shopping Center",
-      "count": null,
-      "checked": null
+      "count": 394,
+      "checked": [
+        "2026-11-06",
+        "2026-12-16"
+      ]
     },
     "buildings": "the basemap's OpenStreetMap buildings; CityMETER's own only where OpenStreetMap has none",
     "heights": "basemap or modelled heights, for the picture: not a measurement",
@@ -125,8 +130,8 @@
   "venueLinks": {
     "rule": "Use a confirmed venue identifier supported by the named venue in the listing or address and the same province. Proximity alone is insufficient.",
     "listings": 185,
-    "passTheCountRule": null,
-    "confirmedByTheReviewOfPublicTenantRosters": null,
+    "passTheCountRule": 174,
+    "confirmedByTheReviewOfPublicTenantRosters": 0,
     "onTheVenuesReferencePoint": 81,
     "venues": 127
   },
@@ -138,14 +143,16 @@
       "Loan type and listing status filters",
       "Hollow pins for address estimates"
     ],
-    "shell": null
+    "shell": [
+      "0.10.1"
+    ]
   },
   "data": {
     "master": {
       "title": "CityMETER Non-bank Thailand",
-      "tab": null,
+      "tab": "LISTINGS and BRANDS (scripts/select-listings.py)",
       "exportSha256": "63261800c172ada83ae90afd76033d151d14394ca2e9b84052514f635865632e",
-      "exportedOn": null,
+      "exportedOn": "2026-12-26",
       "rows": 24838
     },
     "countRule": {
@@ -153,27 +160,27 @@
       "en": "Count each branch, office or agent listed by the brand once. Exclude gold redemption shops, vehicle dealers, licence addresses that are not branches, lounges and operations hubs."
     },
     "files": {
-      "data/shops.json": null,
-      "data/neighborhoods.geojson": null,
-      "data/provinces.geojson": null,
-      "data/venue-buildings.geojson": null,
-      "data/brand-logos.json": null,
-      "data/venue-logos.json": null,
-      "assets/brand-logos.svg": null,
-      "assets/venue-logos.svg": null,
-      "assets/brand-logos-manifest.json": null
+      "data/shops.json": "49e96a66f828edf22891857659f02e9f6e68691441ba6c9170e8acacb5ecd218",
+      "data/neighborhoods.geojson": "dc17659080f277b4824b137cdbcfe126c1d801b1def7f98e09d683468c820609",
+      "data/provinces.geojson": "366d599b4b6233b787fcd19c6dbbfedeaec112da044eb88d85feba93cc4d1ceb",
+      "data/venue-buildings.geojson": "5e1a96c2ae0aed36e2f3a190697ffec589bd212ad642ca43325c6fb59bdf54f4",
+      "data/brand-logos.json": "ef2671a272b9e8bd9b470e3a72fdd412b97792ab2e30022005828fdade95f95c",
+      "data/venue-logos.json": "f5761f4b85daab2979afbe88d39ed7ecb8e09c3477691c5118a696f3655e09a0",
+      "assets/brand-logos.svg": "4a8a99bcb5b091376324a3389aa9ba83a1e2cdf0a81e076a1b801e8f60916739",
+      "assets/venue-logos.svg": "ac95d79e0d9f7bc4b66f98fd244888695f020678527836ef57fcd085aad42ddc",
+      "assets/brand-logos-manifest.json": "84db7ef888b073bee676f8191683139f4be44db0f90f1c0a5d994b3447ce16ec"
     },
     "counts": {
       "records": 24838,
       "listed": 24354,
       "waiting": 484,
-      "withProvince": null,
-      "outOfTotals": null,
+      "withProvince": 24838,
+      "outOfTotals": 0,
       "placed": 19130,
       "placedBy": {
-        "own": 2857,
         "venue": 81,
-        "host": null
+        "own": 2857,
+        "unverified": 16192
       },
       "brands": 1276,
       "listedBrands": 1223,
@@ -182,22 +189,24 @@
       "neighbourhoods": 361,
       "inNeighbourhoods": 1511,
       "segments": {
-        "ghb": null,
-        "baac": null,
-        "other_state": null,
-        "other": null,
-        "commercial": null,
-        "gsb": null
+        "title_loan": 21693,
+        "pico": 1798,
+        "leasing": 665,
+        "other": 393,
+        "card_personal": 286,
+        "business_home": 3
       },
       "review": {
-        "scope": null,
-        "closed": null,
-        "held": null
+        "scope": 406,
+        "partner": 78
       }
     },
     "sourceLinksWithheld": {},
-    "checkedRange": null,
-    "exportedOn": null
+    "checkedRange": [
+      "2026-12-25",
+      "2026-12-25"
+    ],
+    "exportedOn": "2026-12-26"
   },
   "areaContext": {
     "measure": "population",
@@ -211,14 +220,14 @@
     "brands": {
       "onPage": 1276,
       "withMark": 62,
-      "ownMark": null,
-      "markOfAnotherParty": null,
+      "ownMark": 62,
+      "markOfAnotherParty": 0,
       "notShown": {},
       "marginLeftOut": null,
-      "spriteBytes": null
+      "spriteBytes": 474984
     },
     "venues": {
-      "withMark": null,
+      "withMark": 42,
       "of": 127
     },
     "rights": "marks belong to their owners; collecting a file is not a trademark licence"

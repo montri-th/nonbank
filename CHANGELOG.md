@@ -10,4 +10,4 @@ Newest first. Figures are listings in the research register on the day it was re
 - A listing stands in the district and the subdistrict its source states, by official code: 24,764 listings have a district and 24,736 a subdistrict, also where there is no point.
 - `data/shops.json` keeps the listings a column at a time (`js/rows.js` reads them back), so tens of thousands of branches open as one small file.
 - Somwang, Singer, A money and Micro Leasing are not in this release: the terms of their branch lists restrict reuse and no register row stands in for them.
-- The shared shell is citymeter-shell 0.10.0.
+- The shared shell is citymeter-shell 0.10.1: the dataset picker lists Non-bank, in Location.

@@ -1,40 +1,22 @@
-# Verification record — release 0.4.0 (2026-12-26)
+# Verification record — release 0.1.0 (2026-12-26)
 
-**Release 0.4.0 (2026-12-26, cache tag `20261226-r1`):** the market as cards with a chart each, the long text folded, and the reader's words in place of the register's. No data file changes.
-
-**Release 0.3.5 (2026-12-26, cache tag `20261225-r8`):** citymeter-shell 0.10.0: Open any province, district, subdistrict, shopping centre, neighbourhood or shop and read its market in one section: who is there, the price level, how many shops of the same kind there are, the hours likely to be busy, and how many people it gains or loses by 2030, with the opportunities, obstacles and risks; a flat first map uses the room beside the key, so the area is drawn larger; when a source is waiting for its next round the page says so under its sources, with the date its data reaches; when the main source of an answer is two rounds late, the page keeps the figures and stops giving the answer and the ranking; the last Thai words of the English page are in English. The whole test suite passes on this release. The data files are those of release 0.3.4; everything below was recorded for that release unless it says otherwise.
-
-**Release 0.3.4 (2026-12-25, cache tag `20261225-r7`):** no link to GitHub on the page or in the documents it opens. No data file changes; this demo's own tests pass. The record of release 0.3.3 follows.
-
-**Release 0.3.3 (2026-12-25, cache tag `20261225-r6`):** citymeter-shell 0.9.0: the 3D scene has the look of its family (`js/look.js` → `js/shell/scene.js`): the opened place opaque and round-cornered among solid neighbours, a modelled height never above what a footprint of that size can have; the basemap's flat building footprints lie beneath the data colours, no longer above them; `js/shell/market.js` with `market.css` (reading the market) and `js/shell/freshness.js` (sources in their rounds) are in the shell, not used by this page yet. The whole test suite passes on this release. The data files are those of release 0.3.2; everything below was recorded for that release unless it says otherwise.
-
-**Release 0.3.2 (2026-12-25, cache tag `20261225-r5`):** citymeter-shell 0.8.2: the dataset picker also lists Road Accessibility, in Living. No page module, data file or asset changes; this demo's own tests pass. The record of release 0.3.1 follows.
-
-**Release 0.3.1 (2026-12-25, cache tag `20261225-r4`):** citymeter-shell 0.8.1: the dataset picker also lists Resident, in Living. No page module, data file or asset changes; this demo's own tests pass. The record of release 0.3.0 follows.
+**Release 0.1.0 (2026-12-26, cache tag `20261226-r1`):** first release, made on the model of CityMETER · Bank 0.4.0.
 
 ## Automated
 
-- `npm test`: 214 pass, 0 fail (run 2026-12-25 on the generated repository).
-- `check-new-demo.mjs` of the demo hub: every check passes (files, shell, discovery, languages, versions, identity, trend, trend-files, hygiene, campus, budget). It was run from a copy of the hub whose starter names citymeter-shell 0.8.0, beside a demo that carries that shell: the hub's own starter names 0.7.8 until the shell is released to the family, and its `shell` check stops on this release until then.
-- Data: the page's default view holds every listing of the export (7,280); 6,977 of them pass the sheet's count rule. The sheet was read on 2026-12-25; the export's SHA-256 is `89a137b2164c339998e33199836605292df76f3a1b545935697a48b0f867a4f6`.
-- Brand marks: 100 of 100 brands; every file used has the SHA-256 the research register records for that brand id, and the bytes in the sprite have the SHA-256 the manifest records.
-- Contact data: no published file carries a telephone number, an e-mail address or a LINE account, read percent-decoded too; 0 source links are withheld for that reason.
+- `npm test`: 246 pass, 0 fail (run 2026-12-26).
+- `check-new-demo.mjs` of the demo hub, beside CityMETER · Bank 0.4.0: 15 of 15 checks pass (files, shell, discovery, languages, versions, identity, trend, trend-files, hygiene, no-github, campus, look, market, freshness, budget: 134 files on the portal of 250).
+- Data: every listing chosen by `scripts/select-listings.py` is in the page's file (24,838); 24,354 of them pass the count rule. The research export was read on 2026-12-25 and 2026-12-26; the SHA-256 of the workbook is in `data/build-report.json` and `handoff/product-brief.json`.
+- The market counts of the family (CityMETER · Administrative Area `data/market/`) hold 24,838 branches for this demo, 24,764 of them with a district and 24,736 with a subdistrict; no figure of another dataset changed when it was added.
+- Brand marks: 62 of 1,276 brands; every file used has the SHA-256 the research register records, and the bytes in the sprite have the SHA-256 the manifest records.
+- Contact data: no published file carries a telephone number, an e-mail address or a LINE account; no address is published.
 
 ## Rendered locally
 
-Not yet recorded for this release.
+Chrome, 2026-12-26: the country, Khon Kaen (district, English, light), Bang Na Nuea (subdistrict), a branch in a shopping centre, a branch with an approximate position (Thai and English), a listing that is not counted (English), and the country on a phone (393 px, English): no page error, and no Thai word left untranslated but the names of branches and brands without an English name.
+
+Not checked here: the map itself (the basemap is not reachable from the test machine).
 
 ## Live
 
-- Release 0.1.0 was published on 24 December 2026; the files GitHub Pages served were compared byte for byte with the repository: 107 of 107 the same.
-- Releases 0.2.0 and 0.2.1 were published on 25 December 2026; the files GitHub Pages served were compared byte for byte with the repository: all the same.
-- The live check of release 0.3.0 is written here after it is published.
-
-## Not checked
-
-- Whether each listing is an open shop today (no field visit).
-- Whether each brand's mark is its current one (the research register's file is taken as it is).
-- Browsers other than Chromium.
-- The buildings with the basemap's own tiles (OpenStreetMap): the tile host is not reachable where this release was built, so malls and lone pins were drawn from CityMETER's building footprints; the real ones are to be looked at on the published page.
-- Whether a listing really is in the building nearest to its point (the page says it is not confirmed).
-- The English names of brands and shops (they stay as their sources write them).
+Not yet published.
