@@ -108,3 +108,9 @@ test('a district reads เขต in Bangkok and อ. elsewhere, and its province
     assert.equal(words, `${districtWords(r)} · ${province.en}`, r.id);
   }
 });
+
+test('the market section hears the leading brands in the language of the page', () => {
+  const app = read('js/app.js'), english = new Map(names.english), top = [...data.brands].sort((a, b) => b.listed - a.listed).slice(0, 6);
+  assert.match(app, /own: \{brands: \[\.\.\.brands\]\.map\(\(\[name, n\]\) => \[englishName\(name\), n\]\)\}/, 'the shell writes these names as they come');
+  for (const b of top) assert.ok(english.get(b.name) && !THAI.test(english.get(b.name)), `${b.name} has an English name`);
+});

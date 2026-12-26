@@ -1,6 +1,6 @@
 # Handoff — CityMETER · Non-bank
 
-Version 0.1.0 is awaiting publication. Read `../AGENTS.md` for project rules, `../PRODUCT_STATEMENT.md` for the user decision, `../DATA_METHOD.md` for selection and counting, `product-brief.json` for machine-readable facts and `VERIFICATION.md` for the verification record.
+Version 0.1.1; first published on 2026-12-26. Read `../AGENTS.md` for project rules, `../PRODUCT_STATEMENT.md` for the user decision, `../DATA_METHOD.md` for selection and counting, `product-brief.json` for machine-readable facts and `VERIFICATION.md` for the verification record.
 
 - Run `npm test` before changing the project. Work on one task at a time. Keep the shared shell in `../js/shell/` under central maintenance.
 - Use `../js/dataset.js` and `../scripts/dataset.json` for dataset-specific settings. Read the columns in `../data/shops.json` through `../js/rows.js`.

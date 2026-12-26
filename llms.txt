@@ -1,6 +1,6 @@
 # CityMETER · Non-bank
 
-> Which lenders would be nearby if we opened a branch here? CityMETER Non-bank Thailand covers 24,838 listings across 77 provinces. Of these, 24,354 qualify as branches and offices. The remaining 484 are other locations or records awaiting review. Version 0.1.0 is awaiting publication.
+> Which lenders would be nearby if we opened a branch here? CityMETER Non-bank Thailand covers 24,838 listings across 77 provinces. Of these, 24,354 qualify as branches and offices. The remaining 484 are other locations or records awaiting review. Version 0.1.1; first published on 2026-12-26.
 
 The research team read the sources on 2026-12-25. The selected workbook was read on 2026-12-26. The research identifier is `research.TH.non-bank`. The existing production dataset identifier is `nonBank`.
 

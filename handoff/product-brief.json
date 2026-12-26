@@ -2,7 +2,7 @@
   "schemaVersion": "1.3.0",
   "documentType": "product-brief",
   "productId": "citymeter-nonbank",
-  "productVersion": "0.1.0",
+  "productVersion": "0.1.1",
   "updatedOn": "2026-12-26",
   "language": "th-TH",
   "languages": [
@@ -13,9 +13,9 @@
   "repository": "https://github.com/montri-th/nonbank",
   "liveUrl": "https://montri-th.github.io/nonbank/",
   "citymeterPagesUrl": "https://citymeter.pages.dev/nonbank/",
-  "releaseTag": "20261226-r1",
+  "releaseTag": "20261226-r2",
   "delivery": {
-    "cacheTag": "?v=20261226-r1"
+    "cacheTag": "?v=20261226-r2"
   },
   "shell": {
     "name": "citymeter-shell",
@@ -137,7 +137,7 @@
   },
   "changes": {
     "from": null,
-    "data": "Initial Non-bank demo, awaiting publication. Read column-oriented data/shops.json through js/rows.js. Null fields are unavailable or inapplicable.",
+    "data": "Initial Non-bank demo, published 2026-12-26. Read column-oriented data/shops.json through js/rows.js. Null fields are unavailable or inapplicable.",
     "added": [
       "Selection of a single source per brand",
       "Loan type and listing status filters",
@@ -242,7 +242,7 @@
     "links into the research workspace"
   ],
   "limitations": [
-    "Publication is pending. The sources were read on 2026-12-25 and the selected workbook on 2026-12-26. The corporate branch register has no separate effective date and may include closed branches.",
+    "The sources were read on 2026-12-25 and the selected workbook on 2026-12-26. The corporate branch register has no separate effective date and may include closed branches.",
     "The pico finance register is dated 2026-09-18 and the central bank licence register 2026-09-23. Choose an eligible brand directory where terms permit reuse, otherwise use a register. Somwang, Singer, A money and Micro Leasing lack a usable alternative.",
     "The own point field covers 2,857 brand-published points. A further 402 brand-published points need review. There are 15,790 estimates from addresses, 81 venue references and 5,708 records without points.",
     "The subdistrict assignment field withoutAUsablePoint refers to 102 unassigned records. Codes identify 24,732 subdistrict assignments and points identify 4.",
