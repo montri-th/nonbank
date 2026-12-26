@@ -1029,7 +1029,7 @@ def main():
     brands_out = []
     for bid in sorted(first_name):
         b = brands_tab.get(bid, {})
-        brands_out.append({'id': bid, 'name': first_name[bid], 'nameTh': no_phone(b.get('name_th'), 'brandNameTh'),
+        brands_out.append({'id': bid, 'name': first_name[bid], 'nameTh': no_phone(b.get('name_th'), 'brandNameTh'), **({'nameEn': no_phone(b.get('name_en'), 'brandNameEn')} if text(b.get('name_en')) else {}),
                            'operatorGroup': no_phone(b.get('operator_group') or b.get('operator_company_name'), 'operatorGroup'), 'scope': vocabulary(b.get('scope_status')),
                            'listed': brand_rows.get(bid, 0), 'listings': brand_all.get(bid, 0)})
 

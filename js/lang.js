@@ -22,7 +22,7 @@ if (LANG === 'en') {
     const p = document.createElement('p');
     p.id = 'draft-english-note';
     p.className = 'help-intro';
-    p.textContent = 'English is a draft translation from the Thai. Neighbourhood names have no English in the central registry, and shop and brand names stay as their sources write them. The product statement is in Thai.';
+    p.textContent = 'English is a draft translation from the Thai. Neighbourhood names have no English in the central registry, and branch names stay as their sources write them, and so does a brand whose own pages give no English name. The product statement is in Thai.';
     intro.after(p);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', note, {once: true}); else note();
@@ -31,11 +31,12 @@ if (LANG === 'en') {
 /** The names the data carries: those with an English name (provinces, venues), and those that stay Thai. Pure. */
 export function dataNames(data, provinces, neighborhoods) {
   const english = [...(provinces?.features || []).map(f => [f.properties?.name, f.properties?.nameEn]).filter(([th, en]) => th && en),
-    ...(data.centers || []).filter(c => c.nameEn && !THAI.test(c.nameEn)).map(c => [c.name, c.nameEn])];
-  const thai = new Set();
+    ...(data.centers || []).filter(c => c.nameEn && !THAI.test(c.nameEn)).map(c => [c.name, c.nameEn]),
+    ...(data.brands || []).filter(b => b.nameEn && THAI.test(b.name) && !THAI.test(b.nameEn)).map(b => [b.name, b.nameEn])];
+  const thai = new Set(), inEnglish = new Set(english.map(([th]) => th));
   for (const c of data.centers || []) if (THAI.test(c.name || '') && !(c.nameEn && !THAI.test(c.nameEn))) thai.add(c.name);
   for (const r of data.rows || []) {
-    for (const v of [r.brand, r.name, districtWords(r), r.unitFloor]) if (v && THAI.test(v)) thai.add(v);
+    for (const v of [r.brand, r.name, districtWords(r), r.unitFloor]) if (v && THAI.test(v) && !inEnglish.has(v)) thai.add(v);
   }
   for (const f of neighborhoods?.features || []) {
     for (const v of [f.properties?.name, ...(f.properties?.aliases || [])]) if (v && THAI.test(v)) thai.add(v);

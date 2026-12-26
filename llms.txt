@@ -1,25 +1,29 @@
-# CityMETER · Bank
+# CityMETER · Non-bank
 
-> The bank branch listings of the CityMETER research register by brand, venue, neighbourhood, district and subdistrict: 7,280 listings, 6,977 of which pass the register's count rule (the other 303 wait for a check or are not counted, each with its reason), 100 distinct brands, 77 provinces, 225 venues and 420 neighbourhoods of the CityMETER central neighbourhood registry. The sheet was read on 2026-12-25; a public demo, not production.
+> Which lenders would be nearby if we opened a branch here? CityMETER Non-bank Thailand covers 24,838 listings across 77 provinces. Of these, 24,354 qualify as branches and offices. The remaining 484 are other locations or records awaiting review. Version 0.1.0 is awaiting publication.
+
+The research team read the sources on 2026-12-25. The selected workbook was read on 2026-12-26. The research identifier is `research.TH.non-bank`. The existing production dataset identifier is `nonBank`.
 
 What one figure means:
-- listing (รายการ) = one record of the research register, shown with its status at the owner's request. Not a field-verified open shop, and not a census of Thailand.
-- passes the count rule (ผ่านเกณฑ์นับ) = One count per customer-serving branch or office of a bank, from the Bank of Thailand's branch list and the banks' own locators, with a province; mobile service stops, service points, representative offices and closed or temporarily closed branches are not counted.
-- area totals, colours and brand counts use every listing except duplicates and parts of a listed place (0), which are shown beside the listing they belong to. 9 listings have no province yet.
-- outlet (สาขา) = a listing of one brand, the unit of the map, the legend and the first finding while the filters leave exactly one brand; otherwise areas count brands.
-- brand (แบรนด์) = distinct brand label; a listing without a brand counts as one brand under its own name.
-- point = the source's own point (6,520), the host complex point the register records (7) the point of the CityMETER venue the listing names (136), or a point the register has not selected or checked (0, drawn hollow: “position not verified”). A host or venue point is a reference, never the shop's entrance. 617 listings have no point: they stay in the table and in their province's counts.
-- venue (สถานที่) = the mall or other place a listing is linked to by a confirmed venue id (869 listings). “Not linked to a venue yet” means nobody has confirmed a link; it does not say the shop stands outside a mall.
-- neighbourhood (ย่าน) = a draft outline of the CityMETER central neighbourhood registry, as CityMETER · Commercial District publishes it; membership by point-in-polygon; not an administrative boundary.
-- district, subdistrict (เขต/อำเภอ, แขวง/ตำบล) = the CityMETER outlines as CityMETER · Administrative Area publishes them, for counting and navigation, not a legal boundary. A listing's district is the official name its row states, else the one its point stands in (7,185 listings); its subdistrict comes from its point alone (6,604). The rest are counted as “not known” in the area above, never moved. These levels count listings, not brands.
-- building of a pin = the mall's whole checked site for a listing in a mall; else the building its own point stands in; else the nearest footprint within 25 m, said as “not confirmed as this one”. Footprints are OpenStreetMap's, CityMETER's only where OpenStreetMap has none; heights are the map's, not measured.
-- brand mark = the mark the research register holds for the brand, matched by SHA-256 and brand id (100 of 100 brands; 3 are another party's and say so). Marks belong to their owners; showing one is not a trademark licence.
-- colour = the LDS 0.9.7 count scale, all 41 samples by rank among the values on screen; 0 is a measured zero, never missing.
-- area context = Registered population of the country or a province over time, read from CityMETER · Administrative Area: context for the area, never a number of customers.
 
-Do not infer sales, footfall, income, demand or market share from shop presence. Figures are fixtures of the export date; recompute from data/shops.json.
+- Listing = a record retained after choosing a single source per brand. Use a brand's directory and published coordinates where the reviewed terms permit reuse. Otherwise use the corporate branch register, the fiscal policy office's pico finance register dated 2026-09-18, or the central bank's licence register dated 2026-09-23. The corporate register gives no separate effective date.
+- Branches and offices = one count per branch, office or agent listed by the brand. Exclude 349 gold redemption shops, 78 vehicle dealers, 51 licence addresses that are not branches, 4 lounges and 2 operations hubs.
+- Missing brand = coverage may be limited by reuse terms and the absence of a substitute record. Somwang, Singer, A money and Micro Leasing are omitted for this reason. Their absence provides no evidence about local availability.
+- Brand = a distinct web brand identifier. The full selection has 1,276 brands. The branches and offices selection has 1,223. When filtering to one brand, read the area measure as that brand's listings under the selected status.
+- Point = a brand-published location (2,857), an address estimate (15,790), a brand-published location awaiting a check (402), or a venue reference (81). The map has 19,130 points. The 5,708 records without a point remain in the table and can still have area codes.
+- Hollow pin = an estimate that may fall at a subdistrict centre. Never identify a building or entrance from that pin.
+- Venue = a place linked by identifier using the named host and matching province. There are 185 linked listings across 127 venues. An unlinked listing may still be inside a mall.
+- Neighbourhood = a draft commercial area from CityMETER · Commercial District. There are 1,511 listings in 361 neighbourhoods. These outlines carry no administrative authority.
+- District and subdistrict = navigation and counting areas from CityMETER · Administrative Area. Districts are known for 24,764 listings. Subdistricts are known for 24,736 listings, including 24,732 by code and 4 by point. The remaining 102 have no usable point for this assignment.
+- Building = a footprint for context. The venue layer contains 89 shapes for 46 venues. A venue reference cannot identify a unit. Modelled heights are illustrative.
+- Brand mark = a file matched to a brand identifier by SHA-256. The selected data include marks for 62 brands. Trademark rights remain with their owners.
+- Colour = the count scale for the active measure. Distinguish a measured zero from an unknown value.
+- Area context = registered population from CityMETER · Administrative Area. It cannot stand in for customer numbers.
 
-- Page: https://montri-th.github.io/bank/
+The corporate register may retain closed branches. The selected records are not a field census. Branch counts cannot establish lending volumes, customer numbers, income, debt or risk for residents. Read column-oriented `data/shops.json` through `js/rows.js` before recomputing a count.
+
+- Planned page: https://montri-th.github.io/nonbank/
+- Planned CityMETER page: https://citymeter.pages.dev/nonbank/
 - Method: DATA_METHOD.md
 - Product statement: PRODUCT_STATEMENT.md
-- Data: data/shops.json (meta, rows, centers, brands), data/brand-logos.json, data/venue-logos.json, data/neighborhoods.geojson, data/provinces.geojson, data/venue-buildings.geojson
+- Data: data/shops.json, data/brand-logos.json, data/venue-logos.json, data/neighborhoods.geojson, data/provinces.geojson, data/venue-buildings.geojson

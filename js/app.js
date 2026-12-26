@@ -160,6 +160,12 @@ function onOutlines(code, province) {
   if (LANG === 'en') registerSubareaNames(province);
   if (provinceOfCode(areaCode()) === code) settleArea();
   if (state.started && code === selectedProvinceCode()) update({fit: Boolean(openArea()) && ['overview', 'area'].includes(state.panel.mode)});
+  else if (state.started && state.panel.mode === 'store' && provinceByName(rowById(state.panel.id)?.province)?.code === code) renderPanel();
+}
+/** An open branch names its subdistrict: the outlines of its province are read when it opens; without them it names the province. */
+function readPlaceOf(r) {
+  const code = r?.sub ? provinceByName(r.province)?.code || '' : '';
+  if (code && state.subareas && !state.subareas.stateOf(code)) state.subareas.ensure(code);
 }
 function onOutlinesFailed(code, error) {
   partial('subareas');
@@ -417,7 +423,7 @@ const brief = createBrief(market);
 function marketView() {
   const {mode, id} = state.panel, r = mode === 'store' && rowById(id), open = mode === 'area' && openArea();
   if (r) {
-    const province = provinceByName(r.province)?.code || '', at = state.subareas?.get(province) ? placesOf(province).get(r.id) : null, district = at?.district || '', subdistrict = at?.sub || '';
+    const province = provinceByName(r.province)?.code || '', at = state.subareas?.get(province) ? placesOf(province).get(r.id) : null, district = at?.district || '', subdistrict = at?.sub || r.sub || '';   // its source states the subdistrict by code
     // …the distances round an approximate point would be about another place: the subdistrict is read instead.
     if (hasPoint(r) && !isUnverified(r)) return {lon: r.longitude, lat: r.latitude, province, district, subdistrict, venueId: r.mallId || '', own: {inside: state.data.rows.filter(x => isAdditive(x) && x.mallId && x.mallId === r.mallId).length}};
     return {code: subdistrict ? `${province}/S/${subdistrict}` : district ? `${province}/D/${district}` : province};
@@ -441,7 +447,7 @@ function renderPanel(summary = summarize(state.rows, state.data.centers)) {
   if (profile) html = areaView(profile);
   else if (mode === 'neighborhood') html = renderNeighborhood(buildNeighborhoodProfile(state.scopeRows, areaById(state.panel.id), state.neighborhoods, state.data.centers, SEGMENT_LIST));
   else if (mode === 'venue') html = renderVenue(buildVenueProfile(state.scopeRows, {mallId: state.panel.id, venue: state.panel.venue, centers: state.data.centers, geojson: state.neighborhoods}));
-  else if (mode === 'store') { const r = rowById(state.panel.id); html = renderStore(buildStoreDetail(r, {rows: state.scopeRows, all: state.data.rows, geojson: state.neighborhoods, centers: state.data.centers}), {building: buildingLine(r), place: placeLinks(r), lang: LANG}); }
+  else if (mode === 'store') { const r = rowById(state.panel.id); readPlaceOf(r); html = renderStore(buildStoreDetail(r, {rows: state.scopeRows, all: state.data.rows, geojson: state.neighborhoods, centers: state.data.centers}), {building: buildingLine(r), place: placeLinks(r), lang: LANG}); }
   if (!html) {
     const insight = summarizeAreaInsight(focusMode() === 'explicit' ? state.rows : state.baseRows, state.neighborhoods);
     const overview = buildOverviewInsights(state.baseRows, state.neighborhoods, SEGMENT_LIST);

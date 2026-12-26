@@ -1,224 +1,203 @@
 {
-  "schemaVersion": "1.3.0",
+  "schemaVersion": null,
   "documentType": "product-brief",
-  "productId": "citymeter-bank",
-  "productVersion": "0.4.0",
+  "productId": "citymeter-nonbank",
+  "productVersion": "0.1.0",
   "updatedOn": "2026-12-26",
   "language": "th-TH",
   "languages": [
     "th",
     "en"
   ],
-  "productName": "CityMETER · Bank",
-  "repository": "https://github.com/montri-th/bank",
-  "liveUrl": "https://montri-th.github.io/bank/",
-  "citymeterPagesUrl": "https://citymeter.pages.dev/bank/",
-  "releaseTag": "20261226-r1",
+  "productName": "CityMETER · Non-bank",
+  "repository": "https://github.com/montri-th/nonbank",
+  "liveUrl": "https://montri-th.github.io/nonbank/",
+  "citymeterPagesUrl": "https://citymeter.pages.dev/nonbank/",
+  "releaseTag": null,
   "delivery": {
-    "cacheTag": "?v=20261226-r1"
+    "cacheTag": null
   },
   "shell": {
     "name": "citymeter-shell",
-    "version": "0.10.0"
+    "version": null
   },
   "builtFrom": {
-    "repository": "https://github.com/montri-th/opticalshops",
-    "productVersion": "0.1.9",
-    "commit": "e5bc53c002af6dfe8f55495b0e17c021c38ab008",
-    "recipe": "montri-th/CityMETER docs/new-demo/STARTER.md (archetype brand-shops)"
+    "repository": null,
+    "productVersion": null,
+    "commit": null,
+    "recipe": "CityMETER brand-shops demo format"
   },
   "registry": {
-    "datasetId": "research.TH.bank",
+    "datasetId": "research.TH.non-bank",
     "datasetGroup": "Location",
-    "productDatasetId": null,
-    "codecDataset": "bank (proposal; production has no dataset of this kind yet)"
+    "productDatasetId": "nonBank",
+    "codecDataset": "nonBank"
   },
-  "request": "At the owner's request (2026-12-24): a demo web for every dataset that has a research master.",
+  "request": "At the owner’s request, show every selected listing with its status and source.",
   "productStatement": "PRODUCT_STATEMENT.md",
-  "job": "ถ้าจะเปิดสาขาธนาคารที่นี่ จะอยู่ข้างใคร — see which bank branch brands already stand in a neighbourhood or venue before choosing a site",
+  "job": "Which lenders would be nearby if we opened a branch here? Compare loan types and brands in the same area or venue before choosing locations to visit.",
   "rowScopes": {
     "rows": "the focused selection: pins, counters, table",
     "scopeRows": "filters before any area selection: the first finding's denominator, the choropleth, the charts, exclusive/shared",
     "cohorts": {
-      "all": 7280,
-      "listed": 6977,
-      "review": 303,
+      "all": 24838,
+      "listed": 24354,
+      "review": 484,
       "default": "all"
     },
-    "totals": "area totals, brand counts and the first finding leave out duplicates and parts of a listed place (nonAdditive)"
+    "totals": "Use the active status filter. Count distinct brand identifiers for brand totals and selected records for listing totals."
   },
   "everyListing": {
-    "rule": "every listing of the research register is shown with its status (at the owner's request, release 0.2.0)",
-    "records": 7280,
-    "passTheCountRule": 6977,
-    "withoutAProvince": 9,
-    "outOfTotals": 0,
-    "positionNotVerified": 0
+    "rule": "Select one eligible source per brand before counting. Show all retained records and distinguish other locations from branches and offices.",
+    "records": 24838,
+    "passTheCountRule": 24354,
+    "withoutAProvince": null,
+    "outOfTotals": null,
+    "positionNotVerified": null
   },
-  "areaMeasure": "neighbourhoods and provinces count brands; districts and subdistricts count listings; one brand's outlets when the filters leave exactly one brand (at the owner's request, release 0.2.0); an area at zero gets no map label",
+  "areaMeasure": "Count distinct brands in neighbourhoods and provinces, listings in districts and subdistricts, and matching listings when a single brand remains.",
   "areaLevels": {
-    "rule": "country › province › district › subdistrict (at the owner's request, release 0.3.0); a listing's district is the official name its row states, else the one its point stands in; its subdistrict comes from its point alone; a point in another district moves nothing",
+    "rule": "Country, province, district, subdistrict. Use subdistrict codes first and points where needed. Keep unassigned records at the known level.",
     "outlines": {
       "path": "../administrativearea/data/subdistricts/<CODE>.json",
       "from": "CityMETER · Administrative Area",
-      "districts": 928,
-      "subdistricts": 7436,
+      "districts": null,
+      "subdistricts": null,
       "read": "one province at a time, when it is opened"
     },
     "listings": {
-      "withProvince": 7271,
-      "withDistrict": 7185,
-      "withSubdistrict": 6604,
-      "withoutAUsablePoint": 608,
-      "pointInAnotherDistrict": 56,
-      "pointOutsideTheOutlines": 3
+      "withProvince": null,
+      "withDistrict": 24764,
+      "withSubdistrict": 24736,
+      "withoutAUsablePoint": 102,
+      "pointInAnotherDistrict": null,
+      "pointOutsideTheOutlines": null
     }
   },
   "pinBuildings": {
-    "rule": "a listing outside every linked mall shows the building its own point stands in (3 m at a wall), else the nearest within 25 m, said as not confirmed (at the owner's request, release 0.3.0)",
+    "rule": "Only use a listing’s own usable coordinates for building context. An address estimate may be a subdistrict centre and cannot identify a building.",
     "module": "js/shell/venue-campus.js installPlaceBuildings",
     "measured": {
-      "on": "2026-12-25",
-      "with": "CityMETER building footprints (V4); the page asks OpenStreetMap first, so a pin may read differently there",
-      "listingsOnTheirOwnPoint": 5794,
-      "noFootprintsThereToMeasure": 337,
-      "inside": 3361,
-      "nearestUpTo5m": 326,
-      "nearest5to10m": 599,
-      "nearest10to25m": 611,
-      "noneWithin25m": 560
+      "on": null,
+      "with": null,
+      "listingsOnTheirOwnPoint": null,
+      "noFootprintsThereToMeasure": null,
+      "inside": null,
+      "nearestUpTo5m": null,
+      "nearest5to10m": null,
+      "nearest10to25m": null,
+      "noneWithin25m": null
     }
   },
   "firstAha": {
-    "opensOn": "provinces",
+    "opensOn": null,
     "provinces": {
-      "names": [
-        "Bangkok",
-        "Chon Buri",
-        "Chiang Mai"
-      ],
-      "listings": 2135,
-      "totalListings": 7280
+      "names": null,
+      "listings": null,
+      "totalListings": 24838
     },
-    "rule": "share of distinct brands held by the three registry neighbourhoods with most brands (union, a brand counted once), per selection; under 25 % the three provinces with most listings",
+    "rule": "Compare concentrations using the active unit and the filtered denominator before focusing on an area. No opening ranking is supplied.",
     "fixtures": {
-      "areas": [
-        "CMN-TH-94F11619C5",
-        "CMN-TH-623DE3BEE5",
-        "CMN-TH-X75DE24017E"
-      ],
-      "names": [
-        "ศรีราชา–เกาะลอย",
-        "สวนหลวง ร.9",
-        "ย่านบางกะปิ (แกนการค้าลาดพร้าว)"
-      ],
-      "brands": 14,
-      "totalBrands": 100,
-      "listings": 66,
-      "totalListings": 7280
+      "areas": null,
+      "names": null,
+      "brands": null,
+      "totalBrands": 1276,
+      "listings": null,
+      "totalListings": 24838
     },
-    "camera": "city preset (pitch 56, bearing 28) framing the three, the bottom edge above the legend (pitchedPadding)"
+    "camera": null
   },
   "venueCampus": {
-    "rule": "a listing in a mall shows every building of the mall's checked site (at the owner's request, release 0.2.0)",
+    "rule": "Show the linked venue site for context. The selected layer has 89 footprints covering 46 venues.",
     "module": "js/shell/venue-campus.js",
-    "ownedBy": "the shared shell (citymeter-shell 0.8.0): never edited in one repository",
+    "ownedBy": "The shared citymeter-shell project",
     "sites": {
       "path": "../shoppingcenter/data/venue-sites.json",
       "from": "CityMETER · Shopping Center",
-      "count": 394,
-      "checked": [
-        "2026-11-06",
-        "2026-12-16"
-      ]
+      "count": null,
+      "checked": null
     },
     "buildings": "the basemap's OpenStreetMap buildings; CityMETER's own only where OpenStreetMap has none",
     "heights": "basemap or modelled heights, for the picture: not a measurement",
-    "notDrawn": "a shop's unit inside the mall",
-    "withoutASite": "the building the mall's own point stands in"
+    "notDrawn": "The branch unit or entrance inside a venue",
+    "withoutASite": "Use the venue reference for context only."
   },
   "venueLinks": {
-    "rule": "by venue id, only where the research register records the link as confirmed; never a candidate, never a name",
-    "listings": 869,
-    "passTheCountRule": 869,
-    "confirmedByTheReviewOfPublicTenantRosters": 612,
-    "onTheVenuesReferencePoint": 136,
-    "venues": 225
+    "rule": "Use a confirmed venue identifier supported by the named venue in the listing or address and the same province. Proximity alone is insufficient.",
+    "listings": 185,
+    "passTheCountRule": null,
+    "confirmedByTheReviewOfPublicTenantRosters": null,
+    "onTheVenuesReferencePoint": 81,
+    "venues": 127
   },
   "changes": {
-    "from": "0.2.1",
-    "data": "every file under data/ has the bytes of release 0.2.1",
+    "from": null,
+    "data": "Initial Non-bank demo, awaiting publication. Read column-oriented data/shops.json through js/rows.js. Null fields are unavailable or inapplicable.",
     "added": [
-      "areaLevels",
-      "pinBuildings",
-      "the finding by province, district and subdistrict"
+      "Selection of a single source per brand",
+      "Loan type and listing status filters",
+      "Hollow pins for address estimates"
     ],
-    "shell": [
-      "0.8.0",
-      "0.7.8"
-    ]
+    "shell": null
   },
   "data": {
     "master": {
-      "title": "CityMETER Bank Thailand — BOT Registry & Venue Research Master",
-      "tab": "02_VENUES",
-      "exportSha256": "89a137b2164c339998e33199836605292df76f3a1b545935697a48b0f867a4f6",
-      "exportedOn": "2026-12-25",
-      "rows": 7280
+      "title": "CityMETER Non-bank Thailand",
+      "tab": null,
+      "exportSha256": "63261800c172ada83ae90afd76033d151d14394ca2e9b84052514f635865632e",
+      "exportedOn": null,
+      "rows": 24838
     },
     "countRule": {
-      "th": "นับหนึ่งรายการต่อสาขาหรือสำนักงานของธนาคารที่ให้บริการลูกค้า ตามรายชื่อสาขาของธนาคารแห่งประเทศไทยและตัวค้นหาสาขาของธนาคาร ที่ระบุจังหวัดได้ ไม่รวมรถบริการเคลื่อนที่ จุดบริการ สำนักงานผู้แทน และสาขาที่ปิดหรือปิดชั่วคราว",
-      "en": "One count per customer-serving branch or office of a bank, from the Bank of Thailand's branch list and the banks' own locators, with a province; mobile service stops, service points, representative offices and closed or temporarily closed branches are not counted."
+      "th": "สาขาและสำนักงาน นับหนึ่งแห่งต่อสาขา สำนักงาน หรือตัวแทนที่แบรนด์ลงไว้ ไม่รวมร้านทองที่รับไถ่ถอน ตัวแทนขายรถ ที่อยู่ตามใบอนุญาตที่ไม่ใช่สาขา เลานจ์ และศูนย์ปฏิบัติการ",
+      "en": "Count each branch, office or agent listed by the brand once. Exclude gold redemption shops, vehicle dealers, licence addresses that are not branches, lounges and operations hubs."
     },
     "files": {
-      "data/shops.json": "fd715b60c4d712a1805d521d1ed51b5093137af4953151a45769023b51b7bb44",
-      "data/neighborhoods.geojson": "be854b471c0e5f22ad5cd0c5d32e8c165b15be8e6ddbca08fef6b42ef378b314",
-      "data/provinces.geojson": "136ca280e53e42bd6b2bf97ef927f52952c6b7e1fe2c97560d46d94c942562b4",
-      "data/venue-buildings.geojson": "6c83e1dbc5bb9b88a57f7f5f5c6313baad6007789a56b1388bf3b5751e5181c1",
-      "data/brand-logos.json": "e8018782378fdfdf0479a5461e77b7550648e81f58f1706506f1634b6272804c",
-      "data/venue-logos.json": "02f882133d1fc95ceaa8647c29827362a1098aab288e1a6116b19215e0d78daa",
-      "assets/brand-logos.svg": "cccaa8eb138b5e24da947ff9ecabd8ab37bbc01d63e2292a029f62752eafbf1e",
-      "assets/venue-logos.svg": "83079fc157c2e7c2f2a39c7e99d85c1f5104a877df3ae72b32225853cd396ba0",
-      "assets/brand-logos-manifest.json": "cc4e4854715a1eb0e478883a4ba45a41d6289a3380a0a36baf20d6db4454cb85"
+      "data/shops.json": null,
+      "data/neighborhoods.geojson": null,
+      "data/provinces.geojson": null,
+      "data/venue-buildings.geojson": null,
+      "data/brand-logos.json": null,
+      "data/venue-logos.json": null,
+      "assets/brand-logos.svg": null,
+      "assets/venue-logos.svg": null,
+      "assets/brand-logos-manifest.json": null
     },
     "counts": {
-      "records": 7280,
-      "listed": 6977,
-      "waiting": 303,
-      "withProvince": 7271,
-      "outOfTotals": 0,
-      "placed": 6663,
+      "records": 24838,
+      "listed": 24354,
+      "waiting": 484,
+      "withProvince": null,
+      "outOfTotals": null,
+      "placed": 19130,
       "placedBy": {
-        "own": 6520,
-        "venue": 136,
-        "host": 7
+        "own": 2857,
+        "venue": 81,
+        "host": null
       },
-      "brands": 100,
-      "listedBrands": 40,
+      "brands": 1276,
+      "listedBrands": 1223,
       "provinces": 77,
-      "venues": 225,
-      "neighbourhoods": 420,
-      "inNeighbourhoods": 1714,
+      "venues": 127,
+      "neighbourhoods": 361,
+      "inNeighbourhoods": 1511,
       "segments": {
-        "ghb": 186,
-        "baac": 970,
-        "other_state": 207,
-        "other": 64,
-        "commercial": 4638,
-        "gsb": 1215
+        "ghb": null,
+        "baac": null,
+        "other_state": null,
+        "other": null,
+        "commercial": null,
+        "gsb": null
       },
       "review": {
-        "scope": 295,
-        "closed": 5,
-        "held": 3
+        "scope": null,
+        "closed": null,
+        "held": null
       }
     },
     "sourceLinksWithheld": {},
-    "checkedRange": [
-      "2026-10-22",
-      "2026-10-22"
-    ],
-    "exportedOn": "2026-12-25"
+    "checkedRange": null,
+    "exportedOn": null
   },
   "areaContext": {
     "measure": "population",
@@ -230,17 +209,17 @@
   },
   "logos": {
     "brands": {
-      "onPage": 100,
-      "withMark": 100,
-      "ownMark": 97,
-      "markOfAnotherParty": 3,
+      "onPage": 1276,
+      "withMark": 62,
+      "ownMark": null,
+      "markOfAnotherParty": null,
       "notShown": {},
-      "marginLeftOut": 15,
-      "spriteBytes": 858702
+      "marginLeftOut": null,
+      "spriteBytes": null
     },
     "venues": {
-      "withMark": 73,
-      "of": 225
+      "withMark": null,
+      "of": 127
     },
     "rights": "marks belong to their owners; collecting a file is not a trademark licence"
   },
@@ -254,11 +233,10 @@
     "links into the research workspace"
   ],
   "limitations": [
-    "Listings are source observations (banks' own branch locators and the Bank of Thailand's branch register), not field-verified operating bank branches.",
-    "Coverage is what the research collected, not a census of every one of the bank branches in Thailand.",
-    "A point is the one the research master selected for the listing from its source, the reference point of the place the listing stands in, or a point the master records without having selected it (drawn as “position not verified”) — never a surveyed entrance or unit.",
-    "A province read from the linked venue, the point or the address, when the master records no province label, is marked on the row.",
-    "Public access to a listing does not establish a redistribution or commercial reuse right; brand marks belong to their owners.",
-    "Do not infer sales, footfall, income or demand from presence."
+    "Publication is pending. The sources were read on 2026-12-25 and the selected workbook on 2026-12-26. The corporate branch register has no separate effective date and may include closed branches.",
+    "The pico finance register is dated 2026-09-18 and the central bank licence register 2026-09-23. Choose an eligible brand directory where terms permit reuse, otherwise use a register. Somwang, Singer, A money and Micro Leasing lack a usable alternative.",
+    "The own point field covers 2,857 brand-published points. A further 402 brand-published points need review. There are 15,790 estimates from addresses, 81 venue references and 5,708 records without points.",
+    "The subdistrict assignment field withoutAUsablePoint refers to 102 unassigned records. Codes identify 24,732 subdistrict assignments and points identify 4.",
+    "Branch counts do not measure lending volume, customers, income, debt or resident risk. Public access does not grant redistribution or commercial rights."
   ]
 }

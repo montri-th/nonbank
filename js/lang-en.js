@@ -160,6 +160,8 @@ export default {
     'ทะเบียนสาขานิติบุคคล กรมพัฒนาธุรกิจการค้า': 'Company branch register, Department of Business Development',
     'ทะเบียนพิโกไฟแนนซ์ สำนักงานเศรษฐกิจการคลัง': 'Pico-finance register, Fiscal Policy Office',
     'ทะเบียนใบอนุญาต ธนาคารแห่งประเทศไทย': 'Licence register, Bank of Thailand',
+    'ที่ยังไม่ครบ': 'Not complete yet',
+    'สมหวัง เงินสั่งได้ ซิงเกอร์ เอมันนี่ และไมโครลิสซิ่ง ยังไม่มีในหน้านี้ ไม่ได้แปลว่าไม่มีสาขา · สาขาที่มาจากทะเบียนของรัฐอาจรวมสาขาที่ปิดแล้ว': 'Somwang, Singer, A money and Micro Leasing are not on this page yet; that does not mean they have no branch · branches that come from a state register may include closed ones',
     'ยังบอกอาคารไม่ได้ เพราะตำแหน่งเป็นค่าประมาณ': 'Not known: the position is approximate',
     "ทะเบียนรถ": "Title loans",
     "พิโก": "Pico",

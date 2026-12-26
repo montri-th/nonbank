@@ -1,9 +1,11 @@
-# Handoff — CityMETER · Bank
+# Handoff — CityMETER · Non-bank
 
-Read in this order: `../AGENTS.md` (rules) → `../PRODUCT_STATEMENT.md` (who and what) → `../DATA_METHOD.md` (how each figure is made) → `product-brief.json` (the same facts for a machine) → `VERIFICATION.md` (what was checked, and what was not).
+Version 0.1.0 is awaiting publication. Read `../AGENTS.md` for project rules, `../PRODUCT_STATEMENT.md` for the user decision, `../DATA_METHOD.md` for selection and counting, `product-brief.json` for machine-readable facts and `VERIFICATION.md` for the verification record.
 
-- `npm test` before any change; one task at a time; keep the family rules of `../AGENTS.md`.
-- What belongs to this dataset: `../js/dataset.js`, `../scripts/dataset.json`, `../data/`. The rest of `../js/` is the code of the demo kind and `../js/shell/` is the shared shell (never edited here).
-- `../js/shell/venue-campus.js` draws a mall's whole campus. It is owned by the shared shell and reads the site file of CityMETER · Shopping Center: a wrong or missing building is corrected there. The same module finds the building of a listing that stands on a point of its own.
-- `../js/shell/subareas.js` draws districts and subdistricts from the outlines CityMETER · Administrative Area publishes (`data/subdistricts/`); which listing is counted where is `../js/area-level.js`, what the panel says is `../js/area-panel.js`.
-- Data changes are made in the research sheet, then rebuilt with `../scripts/build-data.py` and, after it, `../scripts/build-brand-logos.py` and `../scripts/build-venue-logos.py` (the commands are in `../DATA_METHOD.md`, section 13).
+- Run `npm test` before changing the project. Work on one task at a time. Keep the shared shell in `../js/shell/` under central maintenance.
+- Use `../js/dataset.js` and `../scripts/dataset.json` for dataset-specific settings. Read the columns in `../data/shops.json` through `../js/rows.js`.
+- Fix source records in the research register. Run `../scripts/select-listings.py` first and keep `web-master.xlsx` outside the repository. Pass that workbook to `../scripts/build-data.py` and `../scripts/build-brand-logos.py`. Then run `../scripts/build-venue-logos.py`. See the final section of `../DATA_METHOD.md`.
+- Check the full selection against 24,838 listings and the branches and offices filter against 24,354. Keep the 484 other or pending records visible with their reasons. Do not append unused directories to fill a gap.
+- Check that hollow pins remain approximate. The shared `../js/shell/venue-campus.js` reads sites from CityMETER · Shopping Center. Correct venue outlines upstream. Never infer the building of an estimated point.
+- `../js/shell/subareas.js` reads outlines from CityMETER · Administrative Area. Check assignments in `../js/area-level.js` and labels in `../js/area-panel.js`. A listing with an area code can lack coordinates.
+- In `product-brief.json`, null means unavailable or inapplicable. Retained legacy fields do not define the loan categories. Use the loan table in `../DATA_METHOD.md`. Do not turn missing values into zeros or treat planned URLs as proof of publication.
