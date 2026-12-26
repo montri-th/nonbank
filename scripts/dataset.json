@@ -1,0 +1,168 @@
+{
+ "registryId": "research.TH.non-bank",
+ "datasetKey": "nonBank",
+ "datasetName": "CityMETER Non-bank Thailand",
+ "nameTh": "นอนแบงก์",
+ "masterTitle": "CityMETER Non-bank Thailand — Location Research Master",
+ "tabs": {
+  "stores": "LISTINGS",
+  "brands": "BRANDS"
+ },
+ "id": {
+  "store": "listing_id",
+  "brand": "brand_id"
+ },
+ "columns": {
+  "store_name": "listing_name",
+  "store_format": "format",
+  "source_type": "source_kind"
+ },
+ "listed": [
+  {
+   "format": [
+    "branch",
+    "head_office",
+    "agency"
+   ],
+   "operating_status": [
+    "listed_on_brand_locator_not_field_verified",
+    "registered_not_field_verified"
+   ]
+  }
+ ],
+ "reviewFrom": [
+  "format",
+  "operating_status"
+ ],
+ "reviewWords": {
+  "lounge": "scope",
+  "operations_hub": "scope",
+  "gold_redemption_shop": "scope",
+  "registry_reference": "scope",
+  "partner_dealer": "partner"
+ },
+ "segments": [
+  {
+   "key": "title_loan",
+   "th": "สินเชื่อทะเบียนรถ",
+   "short": "ทะเบียนรถ",
+   "en": "Vehicle title loans",
+   "shortEn": "Title loans",
+   "when": [
+    {
+     "web_group": [
+      "title_loan"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "pico",
+   "th": "พิโกไฟแนนซ์และนาโนไฟแนนซ์",
+   "short": "พิโก",
+   "en": "Pico and nano finance",
+   "shortEn": "Pico",
+   "when": [
+    {
+     "web_group": [
+      "pico"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "leasing",
+   "th": "เช่าซื้อรถและลีสซิ่ง",
+   "short": "เช่าซื้อ",
+   "en": "Hire purchase and leasing",
+   "shortEn": "Leasing",
+   "when": [
+    {
+     "web_group": [
+      "leasing"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "card_personal",
+   "th": "บัตรเครดิตและสินเชื่อบุคคล",
+   "short": "บัตรและบุคคล",
+   "en": "Credit cards and personal loans",
+   "shortEn": "Cards",
+   "when": [
+    {
+     "web_group": [
+      "card_personal"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "business_home",
+   "th": "สินเชื่อธุรกิจและที่อยู่อาศัย",
+   "short": "ธุรกิจและบ้าน",
+   "en": "Business and home loans",
+   "shortEn": "Business",
+   "when": [
+    {
+     "web_group": [
+      "business_home"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "other",
+   "th": "บริการการเงินอื่น",
+   "short": "อื่น ๆ",
+   "en": "Other financial services",
+   "shortEn": "Other",
+   "rest": true
+  }
+ ],
+ "point": {
+  "own": [
+   "brand_published_point"
+  ],
+  "unverified": [
+   "estimated_from_registered_address",
+   "brand_published_point_to_check"
+  ]
+ },
+ "subdistrict": "subdistrict_code",
+ "packed": true,
+ "venueLinks": [
+  {
+   "id": "venue_link_id",
+   "status": "venue_link_status",
+   "ok": [
+    "source_qualified_named_host_identity"
+   ]
+  }
+ ],
+ "logos": {
+  "columns": {
+   "sha256": "logo_sha256"
+  },
+  "status": {
+   "verified_official_website_asset": "own",
+   "verified_official_social_asset": "own",
+   "verified_bot_registry_asset": "own",
+   "verified_secondary_asset_primary_identity": "own",
+   "not_found": "none"
+  }
+ },
+ "personLabel": "สาขานอนแบงก์ (ไม่แสดงชื่อบุคคล)",
+ "grain": "one branch or office of a lender that is not a bank: as its brand lists it on its own site, else as the company or its licence is registered — not a field-verified branch",
+ "countRuleTh": "นับหนึ่งแห่งต่อสาขาหรือสำนักงานของผู้ให้สินเชื่อที่ไม่ใช่ธนาคาร จากรายชื่อสาขาบนเว็บของแบรนด์ ถ้าแบรนด์ไม่มีรายชื่อที่ใช้ได้ ใช้ทะเบียนสาขาของกรมพัฒนาธุรกิจการค้าและทะเบียนพิโกไฟแนนซ์ของสำนักงานเศรษฐกิจการคลัง ไม่รวมตัวแทนขายรถ ร้านทองที่รับไถ่ถอน ศูนย์ปฏิบัติการ และที่อยู่ตามใบอนุญาตที่ไม่ใช่สาขา",
+ "countRuleEn": "One count per branch or office of a lender that is not a bank, from the brand's own branch list; where there is none that can be used, from the company branch register of the Department of Business Development and the pico-finance register of the Fiscal Policy Office. Vehicle dealers, gold shops with a redemption service, operations hubs and licence addresses that are no branch are not counted.",
+ "limitations": [
+  "Listings are what a brand lists or what a register holds, not field-verified open branches.",
+  "Coverage is what the research collected, not a census of every lender's branches in Thailand. Networks whose site terms restrict reuse are shown from the registers only, or not at all.",
+  "Where the listing comes from a register, its point is worked out from the registered address and may be the middle of a subdistrict: it is drawn as “position not verified” and lights no building.",
+  "One branch is never taken from two lists: a brand with its own list is not read from the registers.",
+  "Public access to a listing does not establish a redistribution or commercial reuse right; brand marks belong to their owners.",
+  "Do not infer lending, customers, income or risk from presence."
+ ]
+}
