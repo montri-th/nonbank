@@ -1257,7 +1257,7 @@ function initMap() {
       onSelect: r => selectStore(r.id, {fly: false, showPopup: true, fromPin: true}),
       onLayout: stats => {
         // One number for the reader; how many marks and context dots were placed is in the overlay's data attributes (js/pins.js).
-        const text = `${num(stats.visiblePins)} สาขาบนแผนที่`;
+        const text = stats.held ? 'เลือกจังหวัดหรือซูมเข้า เพื่อดูหมุดสาขา' : `${num(stats.visiblePins)} สาขาบนแผนที่`;
         if (state.statusText !== text) { $('map-status').textContent = text; state.statusText = text; }
       },
     });

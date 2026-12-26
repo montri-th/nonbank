@@ -153,7 +153,7 @@ test('the labels change from provinces to neighbourhoods where the colours and t
 });
 
 test('the line under the legend carries one number: the listings on the map', () => {
-  assert.match(app, /const text = `\$\{num\(stats\.visiblePins\)\} สาขาบนแผนที่`;/);
+  assert.match(app, /const text = stats\.held \? 'เลือกจังหวัดหรือซูมเข้า เพื่อดูหมุดสาขา' : `\$\{num\(stats\.visiblePins\)\} สาขาบนแผนที่`;/);
   assert.doesNotMatch(app, /โลโก้ \$\{num\(stats/, 'no count of marks: “0/250” reads as if there were none');
   assert.match(readFileSync(new URL('../js/pins.js', import.meta.url), 'utf8'), /visibleLogos: String\(labels\.size\)/, 'it stays in the overlay\'s data attributes');
 });

@@ -1,5 +1,5 @@
 /**
- * Store pins: one HTML marker per mapped listing, never aggregated. A listing whose point the research register records
+ * Store pins: one HTML marker per mapped listing of the view (`pinsInView`), never aggregated. A listing whose point the research register records
  * without having selected or checked it stands as a hollow ring in its group's colour (.is-unverified: “position not
  * verified”); a filled dot is a point the register selected, or the reference point of the place the listing stands in.
  *
@@ -20,6 +20,20 @@ import {frameChrome} from './frame-geometry.js';
 import {projectPoint} from './camera.js';
 
 export const MAX_LOGOS = 250;
+/**
+ * A register of tens of thousands of branches: only the pins of the view are in the page, and a view that would hold more
+ * than this many of the reader's own listings shows the areas and their numbers instead of a carpet of pins. The pins come
+ * when a province opens, when a filter leaves fewer, or closer in.
+ */
+export const MAX_PINS = 7000;
+/** What a view draws of `pool` (rows, `__context` = the quiet ones): {rows, held: how many listings of the reader's own wait}. Pure. */
+export function pinsInView(pool, bounds, {selectedId = '', max = MAX_PINS} = {}) {
+  if (pool.length <= max) return {rows: pool, held: 0};
+  const {west, east, south, north} = bounds, inView = pool.filter(r => r.id === selectedId || (r.longitude >= west && r.longitude <= east && r.latitude >= south && r.latitude <= north));
+  if (inView.length <= max) return {rows: inView, held: 0};
+  const own = inView.filter(r => !r.__context);
+  return own.length <= max ? {rows: own, held: 0} : {rows: own.filter(r => r.id === selectedId), held: own.length};
+}
 /** What a pin says: brand, listing, group — then its status when it waits for a check, and an unverified position. */
 export function pinWords(row) {
   const status = describeStatus(row);
@@ -145,7 +159,7 @@ export function installStorePins(map, container, {onSelect, onLayout, reservedBo
   overlay.append(svg);
   container.append(overlay);
 
-  let entries = [], frame = 0, activeId = '', selectedId = '', hoveredId = '';
+  let entries = [], pool = [], held = 0, frame = 0, activeId = '', selectedId = '', hoveredId = '';
   const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(layout); };
 
   const BLOCKERS = '.map-toolbar button, .map-legend, .map-status, .map-aha, .maplibregl-ctrl-top-right, .maplibregl-ctrl-bottom-right, .maplibregl-ctrl-bottom-left';
@@ -235,7 +249,7 @@ export function installStorePins(map, container, {onSelect, onLayout, reservedBo
     const focusCount = placed.filter(p => !p.entry.context).length;
     const data = {visiblePins: String(focusCount), contextPins: String(placed.length - focusCount), visibleLogos: String(labels.size), logoLimit: String(MAX_LOGOS)};
     for (const [k, v] of Object.entries(data)) if (overlay.dataset[k] !== v) overlay.dataset[k] = v;
-    onLayout?.({visiblePins: focusCount, contextPins: placed.length - focusCount, visibleLogos: labels.size, logoLimit: MAX_LOGOS, zoom});
+    onLayout?.({held, visiblePins: focusCount, contextPins: placed.length - focusCount, visibleLogos: labels.size, logoLimit: MAX_LOGOS, zoom});
   }
 
   /**
@@ -244,51 +258,62 @@ export function installStorePins(map, container, {onSelect, onLayout, reservedBo
    * one per observation, no logo, not in the tab order, still clickable.
    */
   function update(rows, {contextRows = []} = {}) {
+    const focusIds = new Set(rows.map(r => r.id));
+    pool = [...rows.filter(hasPoint), ...contextRows.filter(r => hasPoint(r) && !focusIds.has(r.id)).map(r => ({...r, __context: true}))];
     for (const e of entries) e.button.remove();
     entries = [];
-    const focusIds = new Set(rows.map(r => r.id));
-    const all = [...rows.filter(hasPoint), ...contextRows.filter(r => hasPoint(r) && !focusIds.has(r.id)).map(r => ({...r, __context: true}))];
-    for (const row of all) {
-      const logo = row.__context ? null : getBrandLogo(row.brand);
-      const button = document.createElement('button'), label = document.createElement('span'), dot = document.createElement('span');
-      button.type = 'button';
-      button.className = `store-pin${isClosed(row) ? ' is-closed' : ''}${isUnverified(row) ? ' is-unverified' : ''}${row.__context ? ' is-context' : ''}`;
-      button.dataset.storeId = row.id;
-      button.dataset.category = String(segmentIndex.get(row.segment) || 0);
-      const text = pinWords(row);
-      button.setAttribute('aria-label', text);
-      button.title = text;
-      dot.className = 'pin-dot';
-      dot.setAttribute('aria-hidden', 'true');
-      label.className = 'pin-brand-label';
-      label.hidden = true;
-      label.setAttribute('aria-hidden', 'true');
-      label.innerHTML = row.__context ? '' : brandLogoMarkup(row.brand);
-      button.append(dot, label);
-      overlay.append(button);
-      button.classList.toggle('is-selected', selectedId === row.id);
-      if (row.__context) {
-        // Quiet context: perceivable on the map, outside the keyboard tour.
-        button.setAttribute('aria-hidden', 'true');
-        button.onclick = () => { select(row.id); onSelect?.(row); };
-        entries.push({row, button, label, brandKey: '', hasLogo: false, logoRatio: 2, context: true, logoShown: false});
-        continue;
-      }
-      button.onclick = () => { select(row.id); onSelect?.(row); };
-      button.onmouseenter = () => { hoveredId = row.id; schedule(); };
-      button.onmouseleave = () => { hoveredId = ''; schedule(); };
-      button.onfocus = () => { activeId = row.id; hoveredId = row.id; for (const e of entries) { const tab = e.row.id === activeId ? 0 : -1; if (e.tab !== tab) { e.button.tabIndex = tab; e.tab = tab; } } schedule(); };
-      button.onblur = () => { hoveredId = ''; schedule(); };
-      button.onkeydown = event => {
-        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
-        event.preventDefault();
-        const visible = entries.filter(e => !e.button.hidden && !e.context), i = visible.findIndex(e => e.row.id === row.id);
-        const j = event.key === 'Home' ? 0 : event.key === 'End' ? visible.length - 1 : (i + (['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : -1) + visible.length) % visible.length;
-        visible[j]?.button.focus();
-      };
-      entries.push({row, button, label, brandKey: logo?.id || row.brand.toLowerCase(), hasLogo: !!logo, logoRatio: logo?.displayRatio || 2, logoShown: false});
-    }
+    pick();
+  }
+
+  /** The pins this view draws: those already in the page stay, the others come or go. */
+  function pick() {
+    const b = map.getBounds(), dx = (b.getEast() - b.getWest()) * 0.15, dy = (b.getNorth() - b.getSouth()) * 0.15;
+    const now = pinsInView(pool, {west: b.getWest() - dx, east: b.getEast() + dx, south: b.getSouth() - dy, north: b.getNorth() + dy}, {selectedId});
+    const want = new Set(now.rows.map(r => r.id)), have = new Map();
+    held = now.held;
+    for (const e of entries) if (want.has(e.row.id)) have.set(e.row.id, e); else e.button.remove();
+    entries = now.rows.map(r => have.get(r.id) || make(r));
     schedule();
+  }
+
+  function make(row) {
+    const logo = row.__context ? null : getBrandLogo(row.brand);
+    const button = document.createElement('button'), label = document.createElement('span'), dot = document.createElement('span');
+    button.type = 'button';
+    button.className = `store-pin${isClosed(row) ? ' is-closed' : ''}${isUnverified(row) ? ' is-unverified' : ''}${row.__context ? ' is-context' : ''}`;
+    button.dataset.storeId = row.id;
+    button.dataset.category = String(segmentIndex.get(row.segment) || 0);
+    const text = pinWords(row);
+    button.setAttribute('aria-label', text);
+    button.title = text;
+    dot.className = 'pin-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    label.className = 'pin-brand-label';
+    label.hidden = true;
+    label.setAttribute('aria-hidden', 'true');
+    label.innerHTML = row.__context ? '' : brandLogoMarkup(row.brand);
+    button.append(dot, label);
+    overlay.append(button);
+    button.classList.toggle('is-selected', selectedId === row.id);
+    if (row.__context) {
+      // Quiet context: perceivable on the map, outside the keyboard tour.
+      button.setAttribute('aria-hidden', 'true');
+      button.onclick = () => { select(row.id); onSelect?.(row); };
+      return {row, button, label, brandKey: '', hasLogo: false, logoRatio: 2, context: true, logoShown: false};
+    }
+    button.onclick = () => { select(row.id); onSelect?.(row); };
+    button.onmouseenter = () => { hoveredId = row.id; schedule(); };
+    button.onmouseleave = () => { hoveredId = ''; schedule(); };
+    button.onfocus = () => { activeId = row.id; hoveredId = row.id; for (const e of entries) { const tab = e.row.id === activeId ? 0 : -1; if (e.tab !== tab) { e.button.tabIndex = tab; e.tab = tab; } } schedule(); };
+    button.onblur = () => { hoveredId = ''; schedule(); };
+    button.onkeydown = event => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const visible = entries.filter(e => !e.button.hidden && !e.context), i = visible.findIndex(e => e.row.id === row.id);
+      const j = event.key === 'Home' ? 0 : event.key === 'End' ? visible.length - 1 : (i + (['ArrowRight', 'ArrowDown'].includes(event.key) ? 1 : -1) + visible.length) % visible.length;
+      visible[j]?.button.focus();
+    };
+    return {row, button, label, brandKey: logo?.id || row.brand.toLowerCase(), hasLogo: !!logo, logoRatio: logo?.displayRatio || 2, logoShown: false};
   }
 
   function select(id) {
@@ -300,7 +325,7 @@ export function installStorePins(map, container, {onSelect, onLayout, reservedBo
   map.on('move', schedule);
   map.on('resize', schedule);
   // Pins that stood on their own points while the map moved are spread apart when it stops.
-  const settle = () => { if (!settled) schedule(); };
+  const settle = () => { if (pool.length > MAX_PINS) pick(); else if (!settled) schedule(); };
   map.on('moveend', settle);
   const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null;
   resize?.observe(container);

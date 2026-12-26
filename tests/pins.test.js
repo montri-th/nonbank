@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {MAX_LOGOS,separatePins,placeBrandLogos,isSourceVisible} from '../js/pins.js';
+import {MAX_LOGOS,separatePins,placeBrandLogos,isSourceVisible, pinsInView, MAX_PINS} from '../js/pins.js';
 
 const desktop={left:12,right:1012,top:78,bottom:658};
 const repeated=(count,x=512,y=368)=>Array.from({length:count},(_,i)=>({id:`pos-${String(i).padStart(4,'0')}`,x,y}));
@@ -129,4 +129,13 @@ test('the selected listing gets its label even inside a crowd on one point: furt
  assert.ok(Math.hypot(label.x-400,label.y-300)<=180);
  for(const p of crowd) if(p.id!=='c24') assert.ok(label.box.right<p.x-4||label.box.left>p.x+4||label.box.bottom<p.y-4||label.box.top>p.y+4,`clear of ${p.id}`);
  assert.ok(label.y<300,'above first');
+});
+
+test('a view of more branches than a map can carry draws the areas, not a carpet of pins; closer in, only the pins of the view are in the page', () => {
+  const pool = Array.from({length: MAX_PINS + 3000}, (_, i) => ({id: `r${i}`, longitude: 100 + i / 10000, latitude: 13, ...(i % 10 ? {} : {__context: true})}));
+  const all = {west: 90, east: 110, south: 0, north: 30}, near = {west: 100, east: 100.0999, south: 12, north: 14};
+  assert.deepEqual([pinsInView(pool, all).rows.length, pinsInView(pool, all).held], [0, 9000], 'the whole country: none, and how many wait');
+  assert.deepEqual(pinsInView(pool, all, {selectedId: 'r5'}).rows.map(r => r.id), ['r5'], 'the open branch keeps its pin');
+  assert.equal(pinsInView(pool, near).rows.length, 1000); assert.equal(pinsInView(pool, near).held, 0);
+  const few = pool.slice(0, 40); assert.equal(pinsInView(few, near).rows, few, 'a small set is drawn as it always was');
 });
