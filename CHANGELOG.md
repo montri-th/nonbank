@@ -2,6 +2,11 @@
 
 Newest first. Figures are listings in the research register on the day it was read, not a count of every lender's branch in Thailand.
 
+## 0.1.1 — 2026-12-26
+
+- The English page names the leading brands of an area in English where the brand has an English name (Muangthai Capital, Srisawad, Ngern Tid Lor, Ngern Chaiyo and others); it wrote them in Thai.
+- The documents say that the demo is published, and since when. No figure and no listing changed.
+
 ## 0.1.0 — 2026-12-26
 
 - First release, made on the model of CityMETER · Bank 0.4.0: 24,838 listings, 24,354 pass the count rule (branches and offices), of 1,276 brands in 77 provinces — vehicle title loans, pico and nano finance, hire purchase and leasing, credit cards and personal loans.

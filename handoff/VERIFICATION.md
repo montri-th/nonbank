@@ -1,10 +1,10 @@
-# Verification record — release 0.1.0 (2026-12-26)
+# Verification record — release 0.1.1 (2026-12-26)
 
-**Release 0.1.0 (2026-12-26, cache tag `20261226-r1`):** first release, made on the model of CityMETER · Bank 0.4.0.
+**Release 0.1.1 (2026-12-26, cache tag `20261226-r2`):** the English page names the leading brands in English, and the documents say that the demo is published. **Release 0.1.0 (2026-12-26, cache tag `20261226-r1`):** first release, made on the model of CityMETER · Bank 0.4.0.
 
 ## Automated
 
-- `npm test`: 247 pass, 0 fail (run 2026-12-26).
+- `npm test`: 248 pass, 0 fail (run 2026-12-26).
 - `check-new-demo.mjs` of the demo hub, beside CityMETER · Bank 0.4.0: 15 of 15 checks pass (files, shell, discovery, languages, versions, identity, trend, trend-files, hygiene, no-github, campus, look, market, freshness, budget: 134 files on the portal of 250).
 - Data: every listing chosen by `scripts/select-listings.py` is in the page's file (24,838); 24,354 of them pass the count rule. The research export was read on 2026-12-25 and 2026-12-26; the SHA-256 of the workbook is in `data/build-report.json` and `handoff/product-brief.json`.
 - The market counts of the family (CityMETER · Administrative Area `data/market/`) hold 24,838 branches for this demo, 24,764 of them with a district and 24,736 with a subdistrict; no figure of another dataset changed when it was added.
@@ -19,4 +19,9 @@ The map was drawn with a stand-in for the basemap, which the test machine cannot
 
 ## Live
 
-Not yet published.
+Release 0.1.0, commit `cca4fac`, read on 2026-12-26:
+
+- `npm run verify:live` on GitHub Pages: 127 files with the bytes of the commit, 0 failed.
+- The demo portal published it with the other 49 demos: 306 of 306 live checks pass, and the family check finds citymeter-shell 0.10.1 and the same 50 datasets in the menu of every demo.
+- In Chrome on the portal: the country and Bangkok in Thai and English, Bang Na Nuea (subdistrict) with its opportunity and risk cards, the same pages at 393 px without sideways scroll, and the dataset picker of Hotel, Bank, School and Non-bank in both languages, which lists Non-bank in Location and opens it with the province and the language kept.
+- Found there and corrected in 0.1.1: the English page wrote the leading brands of an area in Thai.

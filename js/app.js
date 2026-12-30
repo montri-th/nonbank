@@ -53,7 +53,7 @@
 import './lang.js';
 import {DATASET, THEME_KEY} from './dataset.js';
 import {trendAt, contextFile, contextDoc, validTrend, trendBlocks, trendSource} from './trend-view.js';
-import {LANG} from './shell/i18n.js';
+import {LANG, englishName} from './shell/i18n.js';
 import {SEGMENTS, CHANNELS, DEFAULT_COHORT, MEASURES, PROVINCES, cohortOptions, provinceByName, provinceByCode, provinceNameFrom, filterRows, summarize, measureOf, hasPoint, isAdditive, isUnverified} from './model.js';
 import {chanceTop, summarizeAreaInsight, summarizeOutletInsight, summarizeProvinceInsight, filterAreaRows} from './area-insight.js';
 import {placeListings, buildLevel, buildAreaProfile, levelFinding, listingsIn, isIn, peopleShare} from './area-level.js';
@@ -434,7 +434,7 @@ function marketView() {
   if (mode !== 'overview' && !open) return null;
   const places = open && placesOf(open.province), province = $('province').value, brands = new Map();
   for (const x of state.data.rows) if (x.brand && isAdditive(x) && (open ? isIn(x, places, open.code) : !province || x.province === province)) brands.set(x.brand, (brands.get(x.brand) || 0) + 1);
-  return {code: open ? `${open.province}/${open.level}/${open.code}` : selectedProvinceCode() || 'TH', own: {brands: [...brands]}};
+  return {code: open ? `${open.province}/${open.level}/${open.code}` : selectedProvinceCode() || 'TH', own: {brands: [...brands].map(([name, n]) => [englishName(name), n])}};
 }
 
 function renderPanel(summary = summarize(state.rows, state.data.centers)) {

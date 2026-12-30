@@ -12,7 +12,7 @@ const PAGES = [
   {dir: '', dataset: 'nonbank', item: 'store', levels: 'PDS', deep: false, other: "another view", mounts: 1, areas: '', modes: {"P": "overview", "D": "area", "S": "area"},
     centre: true, keeps: {},
     head: true, fold: "#ctx-trend", first: '',
-    world: w => ({...w.shop, ...w.places, isAdditive: r => !r.dup, isUnverified: () => false, isIn: (r, places, code) => [places.get(r.id)?.district, places.get(r.id)?.sub].includes(code), placesOf: () => w.placed, openArea: () => w.area,
+    world: w => ({...w.shop, ...w.places, englishName: name => name, isAdditive: r => !r.dup, isUnverified: () => false, isIn: (r, places, code) => [places.get(r.id)?.district, places.get(r.id)?.sub].includes(code), placesOf: () => w.placed, openArea: () => w.area,
   state: {panel: w.panel, subareas: {get: () => true}, data: {rows: w.rows}}})},
 ];
 
