@@ -2,6 +2,15 @@
 
 Newest first. Figures are listings in the research register on the day it was read, not a count of every lender's branch in Thailand.
 
+## 0.1.2 — 2026-12-31
+
+- A name typed in the search box opens what it means: a brand, a company, a shop, a centre or an area (`js/find.js`).
+- Every such view has a short link to send, and a place can be kept in the reader's own browser and set beside another.
+- A view about one brand or one company shows all of its places and says first where they stand.
+- The market section says its findings as cards, with about how many people live round a point.
+- The market section shows where this kind of business gathers, what it stands with and where that place is heading; each neighbourhood has a link of its own.
+- citymeter-shell 0.11.0. No data file changes.
+
 ## 0.1.1 — 2026-12-26
 
 - The English page names the leading brands of an area in English where the brand has an English name (Muangthai Capital, Srisawad, Ngern Tid Lor, Ngern Chaiyo and others); it wrote them in Thai.
