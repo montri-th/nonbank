@@ -1,4 +1,6 @@
-# Verification record — release 0.1.1 (2026-12-26)
+# Verification record — release 0.1.2 (2026-12-31)
+
+**Release 0.1.2 (2026-12-31, cache tag `20261231-r1`):** citymeter-shell 0.11.0: a name typed opens what it means, every view has a short link to send, an open record without a point shows the province it is in, a view about one brand or one company shows all of its places, a place can be kept and set beside another, and the market section says its findings as cards with the people who live round a point and shows the neighbourhoods where this kind of business gathers. No data file changes. This demo's own tests pass.
 
 **Release 0.1.1 (2026-12-26, cache tag `20261226-r2`):** the English page names the leading brands in English, and the documents say that the demo is published. **Release 0.1.0 (2026-12-26, cache tag `20261226-r1`):** first release, made on the model of CityMETER · Bank 0.4.0.
 
