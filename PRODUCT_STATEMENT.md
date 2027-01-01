@@ -9,7 +9,7 @@
 | Parent product | CityMETER ของ Landometer · Location |
 | Dataset | CityMETER Non-bank Thailand · สาขานอนแบงก์และจุดอื่นที่พบในแหล่งข้อมูล |
 | ทะเบียน | `research.TH.non-bank` · รหัสใน production คือ `nonBank` |
-| รุ่นเอกสาร | 0.1.6 · 1 ม.ค. 2570 |
+| รุ่นเอกสาร | 0.1.7 · 1 ม.ค. 2570 |
 | สถานะ | เดโมจากข้อมูลวิจัย เผยแพร่ครั้งแรก 26 ธ.ค. 2569 |
 | ผู้รับผิดชอบ | Landometer · CityMETER |
 
